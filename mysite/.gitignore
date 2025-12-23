@@ -1,6 +1,12 @@
-.venv/
+# Python
 __pycache__/
-db.sqlite3
-.env
-media/
 *.pyc
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Environment
+.env
+.venv/
