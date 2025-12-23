@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-8">
+  <h2 class="text-2xl font-bold mb-4">Jobs you applied to</h2>
+  {% if applications %}
+    <ul class="space-y-4">
+      {% for app in applications %}
+      <li class="bg-white p-4 rounded shadow">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="font-semibold text-lg">{{ app.job.title }}</h3>
+            <p class="text-sm text-gray-600">{{ app.job.location }} • Applied {{ app.applied_at|date:"M d, Y" }}</p>
+            <p class="mt-2 text-gray-700">{{ app.cover_letter|linebreaksbr }}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm">Status: <strong>{{ app.get_status_display }}</strong></p>
+            {% if app.resume %}
+            <a href="{{ app.resume.url }}" class="text-blue-600 underline">View Resume</a>
+            {% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No applications yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

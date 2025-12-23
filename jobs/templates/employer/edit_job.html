@@ -1,0 +1,31 @@
+{% extends "employer_base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto py-10">
+  <h2 class="text-3xl font-bold text-blue-700 mb-6">Edit Job</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Job Title</label>
+      <input type="text" name="title" class="w-full border px-3 py-2 rounded" value="{{ job.title }}" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Location</label>
+      <input type="text" name="location" class="w-full border px-3 py-2 rounded" value="{{ job.location }}" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Job Description</label>
+      <textarea name="description" rows="5" class="w-full border px-3 py-2 rounded" required>{{ job.description }}</textarea>
+    </div>
+
+    <button class="bg-green-600 text-white px-5 py-2 rounded hover:bg-green-700">
+      Save Changes
+    </button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-8">
+    <h2 class="text-2xl font-bold mb-4">Saved Jobs</h2>
+    {% if saved %}
+    <ul class="space-y-4">
+        {% for s in saved %}
+        <li class="bg-white p-4 rounded shadow flex justify-between">
+            <div>
+                <h3 class="font-semibold">{{ s.job.title }}</h3>
+                <p class="text-sm text-gray-600">{{ s.job.location }}</p>
+            </div>
+            <div>
+                <a href="{% url 'job_detail' s.job.id %}" class="text-blue-600 underline">View</a>
+                <!-- UNSAVE ACTION -->
+                <a href="{% url 'unsave_job' s.job.id %}" class="text-red-600 underline"
+                    onclick="return confirm('Remove from saved jobs?')">
+                    Remove
+                </a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No saved jobs.</p>
+    {% endif %}
+</div>
+{% endblock %}

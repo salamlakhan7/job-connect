@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Job Connect{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+
+            <a href="/" class="text-lg font-semibold">Job Connect</a>
+
+            <div class="flex items-center space-x-4">
+
+                <!-- 🔍 Search Bar -->
+                <form action="{% url 'job_search' %}" method="get" class="hidden md:flex">
+                    <input type="text" name="q" placeholder="Search jobs..."
+                        class="p-2 rounded-l text-black border border-gray-300 w-52 focus:outline-none">
+
+                    <button type="submit" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-r hover:bg-yellow-300">
+                        Search
+                    </button>
+                </form>
+
+                {% if user.is_authenticated %}
+                <span class="mr-3">Hello, {{ user.first_name|default:user.username }}</span>
+
+                <!-- <a href="{% url 'saved_jobs' %}" class="bg-red-500 px-3 py-1 rounded">
+                    Saved Jobs
+                </a> -->
+                <a href="{% url 'seeker_profile' %}"
+                    class="bg-white text-blue-800 hover:bg-blue-800 hover:text-white px-3 py-1 rounded">Profile</a>
+                <a href="{% url 'all_jobs' %}"
+                    class="bg-white text-blue-800 hover:bg-blue-800 hover:text-white px-3 py-1 rounded">All Jobs</a>
+                <!-- <a href="{% url 'about' %}" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded">About</a> -->
+                <!-- <a href="{% url 'seeker_profile' %}" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded">Profile</a> -->
+                <a href="{% url 'saved_jobs' %}"
+                    class="bg-white text-blue-800 hover:bg-blue-800 hover:text-white px-3 py-1 rounded">
+                    Saved Jobs
+                </a>
+                <a href="{% url 'my_applications' %}"
+                    class="bg-white text-blue-800 hover:bg-blue-800 hover:text-white px-3 py-1 rounded">
+                    My Applications
+                </a>
+                <!-- <a href="{% url 'about' %}" -->
+                <!-- class="bg-white text-blue-800 hover:bg-blue-800 hover:text-white px-3 py-1 rounded">About</a> -->
+                <a href="{% url 'logout' %}" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded hover:bg-yellow-300">
+                    Logout
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="bg-green-500 hover:bg-green-600 px-3 py-1 rounded">Login</a>
+                {% endif %}
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2500)"
+        class="fixed top-6 right-6 bg-green-100 text-green-800 border border-green-300 px-4 py-2 rounded shadow-md z-50">
+        {% for message in messages %}
+        {{ message }}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Page Content -->
+    <main class="container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-4 text-center mt-8">
+        <p>© 2025 Job Connect. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>

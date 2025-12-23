@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Connect - Find the Right Job, Connect with the Right Talent</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    /* Smooth modal fade-in animation */
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ✅ NAVBAR -->
+  <header class="flex justify-between items-center p-6 shadow-sm bg-white sticky top-0 z-10">
+    <h1 class="text-2xl font-bold text-blue-600">Job Connect</h1>
+    <nav class="space-x-6 text-gray-700 font-medium flex items-center">
+      <a href="categories" class="hover:text-blue-600">Categories</a>
+      <a href="featured" class="hover:text-blue-600">Jobs</a>
+      <a href="how" class="hover:text-blue-600">How It Works</a>
+      <a href="contact" class="hover:text-blue-600">Contact</a>
+
+      <!-- Navigation Buttons -->
+      <div class="flex space-x-4 ml-6">
+        <button onclick="openModal('LoginModal')"
+          class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Login</button>
+        <button onclick="openModal('RegistrationOptions')"
+          class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">Register</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ✅ LOGIN MODAL -->
+  <div id="LoginModal"
+    class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex justify-center items-center z-50 fade-in">
+    <div class="bg-white rounded-2xl shadow-xl p-8 w-96 text-center relative">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Welcome Back!</h2>
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username"
+          class="w-full mb-3 border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="password" name="password" placeholder="Password"
+          class="w-full mb-4 border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button type="submit"
+          class="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Login</button>
+      </form>
+      <button onclick="closeModal('LoginModal')" class="mt-4 text-gray-600 hover:text-gray-800">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ✅ REGISTRATION MODAL -->
+  <div id="RegistrationOptions"
+    class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex justify-center items-center z-50 fade-in">
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center w-80">
+      <h2 class="text-2xl font-semibold mb-6 text-gray-800">Register As</h2>
+      <div class="space-y-4">
+        <a href="{% url 'register_seeker' %}"
+          class="block w-full py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Job Seeker</a>
+        <a href="{% url 'register_employer' %}"
+          class="block w-full py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Employer</a>
+      </div>
+      <button onclick="closeModal('RegistrationOptions')" class="mt-6 text-gray-600 hover:text-gray-800">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ✅ JavaScript for modals -->
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+
+  <!-- ✅ HERO -->
+  <section class="bg-gradient-to-r from-blue-50 to-white py-20 text-center">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 text-blue-700">Find the Right Job.<br>Connect with the Right
+        Talent.</h2>
+      <p class="text-lg text-gray-600 mb-6">Smart matching, verified listings, and trusted hiring — all in one place.
+      </p>
+
+      <div class="flex flex-col md:flex-row items-center bg-white shadow-md rounded-lg overflow-hidden mb-6">
+        <input type="text" placeholder="Keyword or Job Title" class="w-full md:w-1/2 px-4 py-3 outline-none" />
+        <select class="w-full md:w-1/3 px-4 py-3 border-t md:border-t-0 md:border-l outline-none text-gray-600">
+          <option>Select Location</option>
+          <option>Lahore</option>
+          <option>Karachi</option>
+          <option>Islamabad</option>
+        </select>
+        <button class="w-full md:w-auto bg-blue-600 text-white px-6 py-3 hover:bg-blue-700">Search</button>
+      </div>
+
+      <div class="space-x-4">
+        <a href="#featured" class="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">Find Jobs</a>
+        <a href="#how" class="px-6 py-3 border border-blue-600 text-blue-600 rounded-md hover:bg-blue-50">Post a
+          Job</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ STATISTICS -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="p-6 rounded-xl shadow bg-blue-50">
+        <p class="text-3xl font-bold text-blue-600">🧑‍💼 50,000+</p>
+        <p class="text-gray-700">Job Seekers</p>
+      </div>
+      <div class="p-6 rounded-xl shadow bg-blue-50">
+        <p class="text-3xl font-bold text-blue-600">🏢 5,000+</p>
+        <p class="text-gray-700">Companies</p>
+      </div>
+      <div class="p-6 rounded-xl shadow bg-blue-50">
+        <p class="text-3xl font-bold text-blue-600">📄 20,000+</p>
+        <p class="text-gray-700">Jobs Posted</p>
+      </div>
+      <div class="p-6 rounded-xl shadow bg-blue-50">
+        <p class="text-3xl font-bold text-blue-600">✅ 8,000+</p>
+        <p class="text-gray-700">Successful Hires</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ HOW IT WORKS -->
+  <section id="how" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto text-center">
+      <h3 class="text-3xl font-bold mb-8">How Job Connect Works</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-6">
+          <div class="text-4xl mb-4">🧑‍💻</div>
+          <h4 class="font-semibold text-lg mb-2">1. Create an Account</h4>
+          <p class="text-gray-600">Sign up as a job seeker or employer to get started.</p>
+        </div>
+        <div class="p-6">
+          <div class="text-4xl mb-4">🔎</div>
+          <h4 class="font-semibold text-lg mb-2">2. Search or Post Jobs</h4>
+          <p class="text-gray-600">Easily find jobs or post openings with advanced filters.</p>
+        </div>
+        <div class="p-6">
+          <div class="text-4xl mb-4">🤝</div>
+          <h4 class="font-semibold text-lg mb-2">3. Apply or Hire</h4>
+          <p class="text-gray-600">Connect, apply, and hire directly on the platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ FOOTER -->
+  <footer id="contact" class="bg-gray-900 text-gray-300 py-10">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-6">
+      <div>
+        <h4 class="text-white font-semibold mb-3">About Us</h4>
+        <p class="text-sm">Job Connect is a modern platform connecting job seekers with top employers across industries.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Contact</h4>
+        <p class="text-sm">Email: support@jobconnect.com</p>
+        <p class="text-sm">Phone: +92 300 1234567</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Follow Us</h4>
+        <div class="flex space-x-4 text-lg">
+          <a href="#" class="hover:text-white">🌐</a>
+          <a href="#" class="hover:text-white">🐦</a>
+          <a href="#" class="hover:text-white">📘</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-sm text-gray-500 mt-6">© 2025 AB Tech. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
